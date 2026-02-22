@@ -1,9 +1,5 @@
 # main.py
+from gui.app import start_app
 
-import tkinter as tk
-from gui import start_gui
-from cursor_overlay import init_overlay
-
-root = tk.Tk()
-init_overlay(root)
-start_gui(root)
+if __name__ == "__main__":
+    start_app()

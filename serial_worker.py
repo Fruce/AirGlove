@@ -33,9 +33,9 @@ def serial_loop():
             pyautogui.press('left' if yaw_rate > 0 else 'right')
             continue
 
-        if abs(yaw_rate) < state.DEAD:
+        if abs(yaw_rate) < state.STABILITY:
             yaw_rate = 0
-        if abs(pitch_rate) < state.DEAD:
+        if abs(pitch_rate) < state.STABILITY:
             pitch_rate = 0
 
         if now < state.freeze_mouse_until:
