@@ -7,7 +7,7 @@ from .sci_button import SciFiButton
 
 # ---------------- THEME ----------------
 BG = "#0b0f14"
-PANEL = "#0e131a"
+PANEL = "#0e131a" #141a22 #0e131a
 GOLD = "#f5c26b"
 OUTLINE = "#3a3f4b"
 OUTLINE_HOVER = "#6b7280"
@@ -119,7 +119,7 @@ class SettingsScreen(ctk.CTkFrame):
             width=350,
             height=50,
             font_size=14,
-            font_size_big=16,
+            font_size_big=15,
             text_idle=GOLD
         ).pack(side="left", padx=(0, 14))
 

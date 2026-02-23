@@ -1,8 +1,22 @@
+# --------------------
 # Python
+# --------------------
 __pycache__/
 *.pyc
 
+# --------------------
+# PyInstaller
+# --------------------
+build/
+dist/
+*.spec
+
+# --------------------
 # IDEs
+# --------------------
 .vscode/
 .settings/
 .pydevproject
+
+# Windows junk
+desktop.ini
