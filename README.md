@@ -14,7 +14,7 @@ This project is developed as a **3rd Year B-Tech project**, focused on human–c
 * 🎯 Real-time cursor control using hand motion
 * 🖐️ MPU6050 gyroscope + accelerometer based tracking
 * 🖥️ Modern Python GUI (CustomTkinter)
-* 🔴 Optional on-screen cursor overlay
+* 🔴 Custom on-screen cursor overlay
 * 🔌 USB serial communication with microcontroller
 * ⚙️ Adjustable sensitivity, smoothing, and behavior
 * 📦 Windows EXE available (no Python required)
