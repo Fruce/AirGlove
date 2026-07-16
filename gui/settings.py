@@ -7,7 +7,7 @@ from .sci_button import SciFiButton
 
 # ---------------- THEME ----------------
 BG = "#0b0f14"
-PANEL = "#0e131a" #141a22 #0e131a
+PANEL = "#0e131a"
 GOLD = "#f5c26b"
 OUTLINE = "#3a3f4b"
 OUTLINE_HOVER = "#6b7280"
@@ -53,7 +53,7 @@ class HudArrow(ctk.CTkCanvas):
 
 
 # --------------------------------------------------
-# Cursor icon (simple, visible, stable)
+# Cursor icon
 # --------------------------------------------------
 class CursorIcon(ctk.CTkLabel):
     def __init__(self, parent, size=18):
@@ -86,9 +86,21 @@ class SettingsScreen(ctk.CTkFrame):
             text_color=GOLD
         ).pack(pady=(22, 22))
 
-        # ---------- PANEL ----------
-        panel = ctk.CTkFrame(self, fg_color=PANEL, corner_radius=16)
-        panel.pack(padx=28, pady=14, fill="x")
+        # ---------- SCROLLABLE PANEL ----------
+
+        panel = ctk.CTkScrollableFrame(
+            self,
+            fg_color=PANEL,
+            corner_radius=16,
+            width=560,
+            height=360
+        )
+        panel.pack(
+            padx=28,
+            pady=14,
+            fill="both",
+            expand=True
+        )
 
         self._slider(panel, "X SENSITIVITY", 0.1, 3.0, 0.01, DEFAULT_X,
                      lambda v: setattr(state, "X_SENS", v), "{:.2f}")
@@ -104,6 +116,64 @@ class SettingsScreen(ctk.CTkFrame):
 
         self._slider(panel, "CURSOR SIZE", 0.6, 2.5, 0.1, DEFAULT_CURSOR_SCALE,
                      lambda v: setattr(state, "CURSOR_SCALE", v), "{:.2f}")
+
+        # ---------- INVERT HORIZONTAL SWIPE ----------
+        invert_h_row = ctk.CTkFrame(panel, fg_color="transparent")
+        invert_h_row.pack(fill="x", padx=16, pady=(8, 12))
+
+        ctk.CTkLabel(
+            invert_h_row,
+            text="INVERT H-SWIPE",
+            font=("Segoe UI", 14, "bold"),
+            text_color=GOLD
+        ).pack(side="left")
+
+        self.invert_h_var = ctk.BooleanVar(value=state.invert_horizontal_swipe)
+
+        def toggle_invert():
+            state.invert_horizontal_swipe = self.invert_h_var.get()
+
+        ctk.CTkSwitch(
+            invert_h_row,
+            text="",
+            variable=self.invert_h_var,
+            command=toggle_invert,
+            switch_width=42,
+            switch_height=22,
+            fg_color=OUTLINE,
+            progress_color=GOLD,
+            button_color=TEXT,
+            button_hover_color=GOLD
+        ).pack(side="right")
+
+        # ---------- INVERT VERTICAL SWIPE ----------
+        invert_v_row = ctk.CTkFrame(panel, fg_color="transparent")
+        invert_v_row.pack(fill="x", padx=16, pady=(0, 12))
+
+        ctk.CTkLabel(
+            invert_v_row,
+            text="INVERT V-SWIPE",
+            font=("Segoe UI", 14, "bold"),
+            text_color=GOLD
+        ).pack(side="left")
+
+        self.invert_v_var = ctk.BooleanVar(value=state.invert_vertical_swipe)
+
+        def toggle_invert_v():
+            state.invert_vertical_swipe = self.invert_v_var.get()
+
+        ctk.CTkSwitch(
+            invert_v_row,
+            text="",
+            variable=self.invert_v_var,
+            command=toggle_invert_v,
+            switch_width=42,
+            switch_height=22,
+            fg_color=OUTLINE,
+            progress_color=GOLD,
+            button_color=TEXT,
+            button_hover_color=GOLD
+        ).pack(side="right")
 
         # ---------- CHANGE CURSOR COLOR ----------
         center_wrap = ctk.CTkFrame(panel, fg_color="transparent")
@@ -128,7 +198,7 @@ class SettingsScreen(ctk.CTkFrame):
 
         # ---------- BOTTOM BAR ----------
         bottom = ctk.CTkFrame(self, fg_color="transparent")
-        bottom.pack(fill="x", pady=15)
+        bottom.pack(fill="x", padx=24, pady=(8, 18))
 
         SciFiButton(
             bottom,
@@ -149,6 +219,13 @@ class SettingsScreen(ctk.CTkFrame):
             font_size=16,
             font_size_big=18
         ).pack(side="right", padx=36)
+
+        # Mouse wheel scrolling
+        def _on_mousewheel(event):
+            panel._parent_canvas.yview_scroll(int(-event.delta / 120) * 20, "units")
+
+        panel.bind("<Enter>", lambda e: panel._parent_canvas.bind_all("<MouseWheel>", _on_mousewheel))
+        panel.bind("<Leave>", lambda e: panel._parent_canvas.unbind_all("<MouseWheel>"))
 
     # --------------------------------------------------
     # Slider row
@@ -229,6 +306,12 @@ class SettingsScreen(ctk.CTkFrame):
             slider.set(value)
             value_var.set(fmt.format(value))
             setter(value)
+
+        state.invert_horizontal_swipe = DEFAULT_INVERT_H_SWIPE
+        self.invert_h_var.set(DEFAULT_INVERT_H_SWIPE)
+
+        state.invert_vertical_swipe = DEFAULT_INVERT_V_SWIPE
+        self.invert_v_var.set(DEFAULT_INVERT_V_SWIPE)
 
         state.CURSOR_COLOR = DEFAULT_CURSOR_COLOR
         self.cursor_icon.set_color(DEFAULT_CURSOR_COLOR)

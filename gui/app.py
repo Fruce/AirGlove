@@ -18,10 +18,10 @@ def start_app():
     app = ctk.CTk()
     app.iconbitmap(resource_path("assets/AG+.ico"))
     
-    app.title("AirGlove v1.0.0")
+    app.title("AirGlove v1.2.1")
 
     # Step 1: ask for size
-    app.geometry("520x650")
+    app.geometry("550x690")
     app.resizable(False, False)
 
     # Step 2: force Tk to calculate final window size

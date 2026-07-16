@@ -59,7 +59,7 @@ class CreditsScreen(ctk.CTkFrame):
         team = [
             ("1. Aamrit Sen", "Chief Engineer & Coder"),
             ("2. Arnab Kar", "Research & Documentation"),
-            ("3. Debojyoti Mahanta", "Team Leader & Project Coordinator"),
+            ("3. Debajyoti Mohanta", "Team Leader & Project Coordinator"),
             ("4. Tirthankar Dey", "Designer"),
         ]
 

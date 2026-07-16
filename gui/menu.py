@@ -14,6 +14,7 @@ from cursor_overlay import (
 )
 
 from .sci_button import SciFiButton
+from utils import find_glove
 
 BG = "#0b0f14"
 ACCENT = "#6fdcff"
@@ -100,7 +101,7 @@ class MenuScreen(ctk.CTkFrame):
 
         ctk.CTkLabel(
             title_container,
-            text="v1.0.0",
+            text="v1.2.1",
             font=("Segoe UI", 14, "bold"),
             text_color=TEXT
         ).pack(anchor="center", padx=(240, 0), pady=(4, 0))
@@ -125,13 +126,22 @@ class MenuScreen(ctk.CTkFrame):
             if state.running:
                 return False
 
+            port = find_glove()
+
+            if port is None:
+                set_status(False)
+                show_no_device_popup()
+                return False
+
             try:
                 state.ser = serial.Serial(
-                    PORT, BAUD,
+                    port,
+                    BAUD,
                     timeout=1,
                     dsrdtr=False,
                     rtscts=False
                 )
+
                 state.ser.setDTR(False)
                 state.ser.setRTS(False)
                 time.sleep(0.5)

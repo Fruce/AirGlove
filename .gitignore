@@ -18,5 +18,15 @@ dist/
 .settings/
 .pydevproject
 
-# Windows junk
+# --------------------
+# Windows Junk
+# --------------------
 desktop.ini
+
+# --------------------
+# Custom Files
+# --------------------
+BuildCMD.txt
+
+
+
