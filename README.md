@@ -1,28 +1,32 @@
-# AirGlove 🖐️🖱️
+# **AirGlove+** 🖐️🖱️
 
-AirGlove is a **gesture-based air mouse** that lets you control your computer cursor using **hand movements** instead of a physical mouse. It combines an **IMU sensor (MPU6050)** with **Python-based cursor control and GUI**, enabling smooth, real-time interaction.
+*A Gesture-Based Air Mouse System*
 
-This project is experimental, hardware-driven, and focused on learning, customization, and extensibility.
+**AirGlove+** is a **gesture-controlled air mouse** that allows users to control the computer cursor using **hand movements**, without touching a physical mouse.
+It combines an **IMU sensor (MPU6050)** with a **Python-based desktop application** to deliver real-time cursor control through intuitive motion.
 
----
-
-## ✨ Features
-
-* 🎯 Real-time cursor movement using hand motion
-* 🖐️ Gyroscope + accelerometer based control (MPU6050)
-* 🖥️ Python GUI for connection & settings
-* 🔴 Optional cursor overlay / visual indicator
-* 🔌 Serial communication with microcontroller
-* ⚙️ Configurable sensitivity and behavior
-* 🧪 Designed for experimentation and future ML gestures
+This project is developed as a **3rd Year B-Tech project**, focused on human–computer interaction, hardware–software integration, and extensible gesture systems.
 
 ---
 
-## 🛠️ Tech Stack
+## ✨ Key Highlights
+
+* 🎯 Real-time cursor control using hand motion
+* 🖐️ MPU6050 gyroscope + accelerometer based tracking
+* 🖥️ Modern Python GUI (CustomTkinter)
+* 🔴 Custom on-screen cursor overlay
+* 🔌 USB serial communication with microcontroller
+* ⚙️ Adjustable sensitivity, smoothing, and behavior
+* 📦 Windows EXE available (no Python required)
+* 🧪 Designed for future ML-based gesture expansion
+
+---
+
+## 🧰 Tech Stack
 
 ### Hardware
 
-* Microcontroller (Arduino / ESP32)
+* Arduino / ESP32
 * MPU6050 (Gyroscope + Accelerometer)
 * USB connection
 
@@ -31,8 +35,69 @@ This project is experimental, hardware-driven, and focused on learning, customiz
 * Python 3.x
 * `pyserial`
 * `pyautogui`
-* `tkinter`
+* `customtkinter`
+* PyInstaller (for EXE)
 * Git & GitHub
+
+---
+
+## 📦 Download & Run (Windows Users)
+
+### ✅ Option 1: Run using EXE (Recommended)
+
+1. Go to the **Releases** section (or download from repo)
+2. Download `AirGlove+.exe`
+3. Double-click to launch
+4. Connect your device and start using AirGlove+
+
+> 💡 No Python installation required.
+
+---
+
+### 🧑‍💻 Option 2: Run from Source (Developers)
+
+#### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/Fruce/AirGlove.git
+cd AirGlove
+```
+
+#### 2️⃣ Install dependencies
+
+```bash
+pip install pyserial pyautogui customtkinter
+```
+
+#### 3️⃣ Run the application
+
+```bash
+python main.py
+```
+
+---
+
+## 🔌 Hardware Setup
+
+1. Connect **MPU6050** to your microcontroller via I2C
+2. Upload the Arduino/ESP32 sketch from the `Arduino/` folder
+3. Connect the board to your PC using USB
+4. Identify the correct **COM port** in the app
+
+---
+
+## 🖥️ Application Features
+
+* **Connect / Disconnect** serial device
+* **Live cursor movement**
+* **Settings panel** for:
+
+  * Sensitivity
+  * Stability
+  * Swipe thresholds
+  * Cursor overlay size & color
+* **Credits & About screen**
+* Clean startup with splash screen
 
 ---
 
@@ -41,123 +106,91 @@ This project is experimental, hardware-driven, and focused on learning, customiz
 ```
 AirGlove/
 │
-├── __init__.py
-├── main.py            # Application entry point
-├── gui.py             # GUI interface
-├── cursor_overlay.py  # Cursor indicator / overlay
-├── serial_worker.py   # Serial communication logic
-├── state.py           # Shared application state
-├── config.py          # Configuration & tuning values
+├── main.py              # Application entry point
+├── gui/                 # Modern GUI screens
+│   ├── menu.py
+│   ├── settings.py
+│   ├── credits.py
+│   └── app.py
 │
-├── arduino/            # (optional) Microcontroller code
-│   └── mpu6050.ino
+├── assets/              # Icons, splash, resources
+├── cursor_overlay.py    # Cursor overlay logic
+├── serial_worker.py     # Serial communication
+├── state.py             # Shared runtime state
+├── config.py            # Tuning parameters
+├── utils.py             # Helper utilities
 │
-├── .gitignore
-└── README.md
+├── Arduino/             # MPU6050 microcontroller code
+├── README.md
+└── .gitignore
 ```
 
 ---
 
-## 🚀 Getting Started
+## ⚙️ Configuration & Customization
 
-### 1️⃣ Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/AirGlove.git
-cd AirGlove
-```
-
-### 2️⃣ Install dependencies
-
-```bash
-pip install pyserial pyautogui
-```
-
-(`tkinter` comes preinstalled with most Python distributions)
-
----
-
-## 🔌 Hardware Setup
-
-1. Connect the **MPU6050** to your microcontroller (I2C)
-2. Flash the provided Arduino/ESP32 sketch
-3. Connect the board to your PC via USB
-4. Note the **COM port**
-
----
-
-## ▶️ Running the Project
-
-```bash
-python main.py
-```
-
-* Open the GUI
-* Connect to the correct serial port
-* Move your hand → cursor moves
-
-⚠️ Disable `pyautogui.FAILSAFE` only if you know what you’re doing.
-
----
-
-## ⚙️ Configuration
-
-Tuning options can be found in:
+You can fine-tune behavior using:
 
 ```python
 config.py
 ```
 
-You can adjust:
+Adjustable parameters include:
 
 * Cursor sensitivity
 * Axis inversion
 * Smoothing factors
-* Update rates
+* Update frequency
+* Gesture thresholds
 
 ---
 
-## 🧠 Future Plans
+## 🧠 Future Scope
 
-* ✨ Gesture-based clicks
+* ✨ Gesture-based click & drag
 * ✨ Machine-learning gesture recognition
 * ✨ Wireless (Bluetooth) mode
-* ✨ Cross-platform support
-* ✨ Better calibration UI
+* ✨ Cross-platform support (Linux / macOS)
+* ✨ Advanced calibration UI
 
 ---
 
-## 🧪 Status
+## 🧪 Project Status
 
-🚧 **Work in progress**
+🚧 **Active Development**
 
-This project is actively evolving. Expect breaking changes.
+This project is functional but still evolving.
+Expect improvements, refactors, and new features.
 
 ---
 
 ## 🤝 Contributing
 
-Pull requests are welcome.
+Contributions are welcome!
 
-1. Fork the repo
+1. Fork the repository
 2. Create a feature branch
-3. Commit changes
-4. Open a PR
+3. Commit your changes
+4. Open a Pull Request
 
 ---
 
 ## 📜 License
 
-This project is for educational and experimental use.
-License to be added.
+This project is intended for **educational and experimental use**.
+License details will be added later.
 
 ---
 
 ## 🙌 Acknowledgements
 
-* MPU6050 community resources
+* MPU6050 open-source community
 * Python open-source ecosystem
+* Academic guidance & peer feedback
 
 ---
 
-**AirGlove** — control your computer, literally in the air ✋✨
+**AirGlove+** —
+*Move your hand. Move your cursor. No mouse required.* ✋✨
+
+---
